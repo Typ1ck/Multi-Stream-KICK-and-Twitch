@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Adelanta el handshake TLS con los hosts que sirven los reproductores embebidos. -->
+    <link rel="preconnect" href="https://player.twitch.tv" />
+    <link rel="preconnect" href="https://player.kick.com" />
+    <link rel="dns-prefetch" href="https://www.twitch.tv" />
+    <link rel="dns-prefetch" href="https://kick.com" />
+    <link rel="stylesheet" href="styles.css?v=20261203-fix2" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="toolbar" aria-label="Acciones principales">
+          <button id="globalChatToggle" class="secondary-btn" type="button" aria-label="Ocultar o mostrar chat" title="Ocultar o mostrar chat">👁</button>
+          <button id="toggleFocusLayoutBtn" class="secondary-btn" type="button" aria-pressed="false">Stream principal</button>
+
+          <label class="select-wrap">
+            <span>Perfil</span>
+            <select id="profileSelect" aria-label="Selector de perfiles"></select>
+          </label>
+
+          <label class="select-wrap">
+            <span>Controles Kick</span>
+            <select id="kickScaleSelect" aria-label="Ancho virtual para controles de Kick">
+              <option value="800">800</option>
+              <option value="960" selected>960</option>
+              <option value="1120">1120</option>
+              <option value="1280">1280</option>
+              <option value="1440">1440</option>
+            </select>
+          </label>
+
+          <button id="newProfileBtn" class="secondary-btn" type="button">Nuevo</button>
+          <button id="saveProfileBtn" class="primary-btn" type="button">Guardar</button>
+        </div>
+      </header>
+
+      <button id="toggleHeaderBtn" class="header-toggle" type="button" aria-label="Ocultar barra superior" aria-pressed="false" title="Ocultar barra superior">⌃</button>
+
+      <main class="workspace">
+        <section class="player-panel">
+          <div class="panel-actions">
+            <button id="toggleComposerBtn" class="primary-btn" type="button">Añadir stream</button>
+          </div>
+
+          <div id="streamComposer" class="composer hidden" aria-live="polite">
+            <div class="composer-header">
+              <h2>Añadir stream</h2>
+              <button id="cancelComposerBtn" class="icon-btn" type="button" aria-label="Ocultar formulario">✕</button>
+            </div>
+            <form id="addStreamForm">
+              <div class="field-group">
+                <label for="platformSelect">Plataforma</label>
+                <select id="platformSelect" name="platform">
+                  <option value="twitch">Twitch</option>
+                  <option value="kick">Kick</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="channelInput">Canal</label>
+                <input
+                  id="channelInput"
+                  name="channel"
+                  type="text"
+                  maxlength="80"
+                  autocomplete="off"
+                />
+              </div>
+
+              <div class="composer-actions">
+                <button class="primary-btn" type="submit">Agregar</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="stream-board-wrap">
+            <div id="streamBoard" class="stream-board" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <div class="chat-resizer" id="chatResizer" aria-hidden="true"></div>
+
+        <aside class="chat-panel" id="chatPanel">
+          <div class="chat-header">
+            <button id="toggleChatBtn" class="ghost-btn" type="button" aria-label="Ocultar o mostrar chat" title="Ocultar o mostrar chat">👁</button>
+            <div class="chat-stream-select-wrap">
+              <label for="chatStreamSelect">Chat</label>
+              <select id="chatStreamSelect" aria-label="Selecciona el chat"></select>
+            </div>
+          </div>
+
+          <div id="chatContainer" class="chat-container">
+            <iframe id="chatFrame" title="Chat del stream activo" loading="lazy"></iframe>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js?v=20261203-fix2"></script>
+  </body>
+</html>

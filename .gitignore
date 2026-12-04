@@ -1,0 +1,18 @@
+# Archivos de respaldo y puntos de restauración
+restore-points/
+*.bak
+*.tmp
+
+# Entornos y dependencias
+.venv/
+node_modules/
+
+# Cachés del sistema y editores
+.cache/
+CACHEDIR.TAG
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+.aider*
